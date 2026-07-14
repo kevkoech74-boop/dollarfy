@@ -1,0 +1,225 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable id="TmL^HmC7f/6!DfM6rW13">prediction</variable>
+    <variable id=",$z?hDyE`bzd#p.i3Q+@">Stake</variable>
+    <variable id="f[-?LX}OCkMz[+{RxcMI">ticks</variable>
+    <variable id="gb)Vv4A~F]pPI8@7Bx+4">Stake 2</variable>
+    <variable id="q[2kqM@.t{`pqiTb`m#z">matingale</variable>
+  </variables>
+  <block type="variables_get" id="$JiLxft!Q[T)VS_Zq#_|" disabled="true" x="-366" y="23">
+    <field name="VAR" id="TmL^HmC7f/6!DfM6rW13">prediction</field>
+  </block>
+  <block type="trade_definition" id="sUymXkkFsFKD#P.rGGpc" deletable="false" x="0" y="60">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="MS$[-(#2]H,Fr;XUvTbZ" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">1HZ10V</field>
+        <next>
+          <block type="trade_definition_tradetype" id="iqygK*-dny}mvAT?,Xxi" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">overunder</field>
+            <next>
+              <block type="trade_definition_contracttype" id="g=2QvB]aKRUWRS-SrT`Q" deletable="false" movable="false">
+                <field name="TYPE_LIST">DIGITOVER</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id="M@5TfcMS|2g?Qj^86`9M" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="^:.1jeJU3EAWm8dbxSY#" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="gVvI;GL^8}wN5;iwD{/C" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">TRUE</field>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="variables_set" id="VLZp|EuJ/#rQ;v~,%{/|">
+        <field name="VAR" id=",$z?hDyE`bzd#p.i3Q+@">Stake</field>
+        <value name="VALUE">
+          <block type="math_number" id="#O`]uAUfY7,liE{Esu4a">
+            <field name="NUM">2</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="l99`hVe:-(33eNQ(gg~M">
+            <field name="VAR" id="TmL^HmC7f/6!DfM6rW13">prediction</field>
+            <value name="VALUE">
+              <block type="math_number" id="Dzxgb#G[er!`M]a_0Ze)">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="_(HTpWo:O`hG|.)3?LWy">
+                <field name="VAR" id="f[-?LX}OCkMz[+{RxcMI">ticks</field>
+                <value name="VALUE">
+                  <block type="math_number" id="x^3}H*P9nAk1CHjOeR!?">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="P,N=txs+BAG$9obt!oxl">
+                    <field name="VAR" id="q[2kqM@.t{`pqiTb`m#z">matingale</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="z?k_%YUWBoR^O}Cx,1z4">
+                        <field name="NUM">2</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="Nld%i,,}F.|s-A/:g*mY">
+                        <field name="VAR" id="gb)Vv4A~F]pPI8@7Bx+4">Stake 2</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id=")F/S4ORcRy^69H5*``^5">
+                            <field name="VAR" id=",$z?hDyE`bzd#p.i3Q+@">Stake</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions" id="/8XIq4b)gnU?fR;FnE?(">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" has_first_barrier="false" has_second_barrier="false" has_prediction="true"></mutation>
+        <field name="DURATIONTYPE_LIST">t</field>
+        <value name="DURATION">
+          <shadow type="math_number_positive" id="yhwc|BMv(JRF(nXzkKeH">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="$~Cs(f)1V{sMAP-o~4;a">
+            <field name="VAR" id="f[-?LX}OCkMz[+{RxcMI">ticks</field>
+          </block>
+        </value>
+        <value name="AMOUNT">
+          <shadow type="math_number_positive" id=";ZpVHVfwDIUz`g[RkYM;">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="$JO-Z;eSdtYcT=EEdT`b">
+            <field name="VAR" id=",$z?hDyE`bzd#p.i3Q+@">Stake</field>
+          </block>
+        </value>
+        <value name="PREDICTION">
+          <shadow type="math_number_positive" id="M=Npn8V`EFn?+Vpp082g" inline="true">
+            <field name="NUM">1</field>
+          </shadow>
+          <block type="variables_get" id="[Ap)QtYf{lcZ[FIm[_V_">
+            <field name="VAR" id="TmL^HmC7f/6!DfM6rW13">prediction</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="after_purchase" id="oF*sQ*{uvTqJOwsgUr?]" x="714" y="60">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="controls_if" id="mT2UmmJEX[zp];+w*n]%">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"></mutation>
+        <value name="IF0">
+          <block type="contract_check_result" id="rowjU-*qn/Rfir$;oW+3">
+            <field name="CHECK_RESULT">win</field>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="variables_set" id="Fz=W=y9QCjJ_5Vjo,+%`">
+            <field name="VAR" id=",$z?hDyE`bzd#p.i3Q+@">Stake</field>
+            <value name="VALUE">
+              <block type="variables_get" id="GDx7esUH_U/djmLA85{~">
+                <field name="VAR" id="gb)Vv4A~F]pPI8@7Bx+4">Stake 2</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="variables_set" id="RO+AYC/6HlD.Hh,T#W69">
+            <field name="VAR" id=",$z?hDyE`bzd#p.i3Q+@">Stake</field>
+            <value name="VALUE">
+              <block type="math_arithmetic" id="Yf:6oQM`:t5^1$pZ1L`#">
+                <field name="OP">MULTIPLY</field>
+                <value name="A">
+                  <shadow type="math_number" id="7R7Za]qmv`+?KK.g8#@H">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="variables_get" id="Sx6M3MZ+t5*5c7Dbj/so">
+                    <field name="VAR" id=",$z?hDyE`bzd#p.i3Q+@">Stake</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <shadow type="math_number" id="d^gM5P4XJWFW7Z={+.3R">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="variables_get" id="zYmn.;nFfgz^c_x1Q)xq">
+                    <field name="VAR" id="q[2kqM@.t{`pqiTb`m#z">matingale</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="trade_again" id="X)9l-JtNc`d+~OO;zl]8"></block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="before_purchase" id="Jf.(SXiFiCG@PvWq^4J]" deletable="false" x="-5" y="745">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="notify" id="L=V/n8rT{f?6X]0K=q*y">
+        <field name="NOTIFICATION_TYPE">success</field>
+        <field name="NOTIFICATION_SOUND">silent</field>
+        <value name="MESSAGE">
+          <shadow type="text" id="I2DR:4D$Qzx?*W{H#KNP">
+            <field name="TEXT">abc</field>
+          </shadow>
+          <block type="last_digit" id="%Rl6mcE_b1/YzQwpb{|M"></block>
+        </value>
+        <next>
+          <block type="controls_if" id="x@(U#]{ZChccrA_aF^v^">
+            <value name="IF0">
+              <block type="logic_compare" id="U_9jXnD?pV*:o5G8|lDw">
+                <field name="OP">LTE</field>
+                <value name="A">
+                  <block type="last_digit" id="g?dOZW2mL:oqTZ6V@}9I"></block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="`N-uED5Ay%C^@+}Y`}wh">
+                    <field name="NUM">3</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="purchase" id="@QgUgH97Bnr.X/O_QFHs">
+                <field name="PURCHASE_LIST">DIGITOVER</field>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="logic_compare" id="AR;7L$0v-vgqRoD9k$g}" disabled="true" x="87" y="903">
+    <field name="OP">LTE</field>
+    <value name="A">
+      <block type="last_digit" id=".SoQJ+%xo/e$%eRbwj~:"></block>
+    </value>
+    <value name="B">
+      <block type="math_number" id="ymH6g1z8NN{$2$#YJ0a_">
+        <field name="NUM">3</field>
+      </block>
+    </value>
+  </block>
+</xml>
